@@ -148,12 +148,6 @@
     </style>
 </head>
 <body>
-    <!-- Audio element (hidden) -->
-    <audio id="backgroundAudio" preload="auto">
-        <source src="Media/intro.mp3" type="audio/mpeg">
-        Tu navegador no soporta el elemento de audio.
-    </audio>
-
     <div class="game-container-container">
         <div class="game-container">
             <div class="game-header" style="padding: 0; margin: 0;">
@@ -161,13 +155,13 @@
             </div>
 
             <div class="game-body" style="padding: 0; margin: 0;">
-                <a href="content.html" id="playLink" class="disabled">
-                    <img src="Media/play.png" alt="Play" class="play-button disabled" id="playButton" style="width: 9rem; height: 9rem;">
+                <a href="content.html" id="playLink">
+                    <img src="Media/play.png" alt="Play" class="play-button breathing" id="playButton" style="width: 9rem; height: 9rem;">
                 </a>
             </div>
 
             <div class="authors" style="color: white; font-size: 1.5rem;">
-                <p>Kevin Gomez, Mariana Pedraza y Alejandra Osorio</p>
+                <p>Mariana Pedraza</p>
             </div>
         </div>
 
@@ -183,85 +177,13 @@
     <img src="Media/heart.png" alt="Corazón" class="body-part heart" style="top: -1rem; right: -4rem; width: 13rem;">
 
     <script>
-        let audioPlayed = false;
-        const audio = document.getElementById('backgroundAudio');
         const playButton = document.getElementById('playButton');
         const playLink = document.getElementById('playLink');
 
-        // Función para habilitar el botón con animación
-        function enablePlayButton() {
+        window.addEventListener('load', function() {
             playButton.classList.remove('disabled');
             playLink.classList.remove('disabled');
             playButton.classList.add('breathing');
-            console.log('Botón de play habilitado con animación');
-        }
-
-        // Función para reproducir audio
-        function playAudio() {
-            if (!audioPlayed) {
-                setTimeout(function() {
-                    audio.play().then(function() {
-                        console.log('Audio reproducido exitosamente');
-                        audioPlayed = true;
-                        
-                        // Escuchar cuando termine el audio
-                        audio.addEventListener('ended', function() {
-                            console.log('Audio terminado, habilitando botón');
-                            enablePlayButton();
-                        });
-                        
-                    }).catch(function(error) {
-                        console.log('Error al reproducir audio:', error);
-                        // Si hay error, habilitar el botón de todas formas
-                        enablePlayButton();
-                    });
-                }, 2000); // 2 segundos después de la interacción
-            }
-        }
-
-        // Intentar reproducir automáticamente al cargar
-        window.addEventListener('load', function() {
-            // Primero intentamos reproducción automática
-            setTimeout(function() {
-                audio.play().then(function() {
-                    console.log('Audio reproducido automáticamente');
-                    audioPlayed = true;
-                    
-                    // Escuchar cuando termine el audio
-                    audio.addEventListener('ended', function() {
-                        console.log('Audio terminado, habilitando botón');
-                        enablePlayButton();
-                    });
-                    
-                }).catch(function(error) {
-                    console.log('Reproducción automática bloqueada, esperando interacción del usuario');
-                    
-                    // Si falla, agregar listeners para la primera interacción
-                    const events = ['click', 'touchstart', 'keydown', 'mousemove'];
-                    
-                    function handleFirstInteraction() {
-                        playAudio();
-                        // Remover todos los listeners después de la primera interacción
-                        events.forEach(event => {
-                            document.removeEventListener(event, handleFirstInteraction);
-                        });
-                    }
-                    
-                    // Agregar listeners para detectar la primera interacción
-                    events.forEach(event => {
-                        document.addEventListener(event, handleFirstInteraction, { once: true });
-                    });
-                });
-            }, 1500); // Intentar después de 1.5 segundos
-        });
-
-        // Prevenir clicks en el enlace cuando está deshabilitado
-        playLink.addEventListener('click', function(e) {
-            if (playLink.classList.contains('disabled')) {
-                e.preventDefault();
-                console.log('Botón deshabilitado, esperando que termine el audio');
-                return false;
-            }
         });
     </script>
     <script src="script.js"></script>
